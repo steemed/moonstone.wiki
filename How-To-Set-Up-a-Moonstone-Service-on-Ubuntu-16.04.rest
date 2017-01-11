@@ -1,0 +1,49 @@
+Create the Service Config for systemd
+-------------------------------------
+
+Place this file at ``/lib/systemd/system/moonstone.service`` owned by root::
+
+    [Unit]
+    Description=Job that runs the moonstone daemon
+
+    [Service]
+    Type=forking
+    WorkingDirectory=/home/ubuntu/livenode
+    Restart=on-failure
+    User=ubuntu
+    Group=ubuntu
+    StandardOutput=tty
+    StandardError=tty
+    ExecStart=/bin/sh -c '/home/ubuntu/livenode/witness_node --replay --rpc-endpoint 2>>debug.log 1>info.log &'
+
+    [Install]
+    WantedBy=multi-user.target
+    Alias=moonstone.service
+
+Make sure that the user identity and paths are correct for your setup. These settings are
+
+- **WorkingDirectory**
+- **User**
+- **Group**
+- **ExecStart** (path to ``witness_node``)
+
+
+Make Appropriate Links to Activate the Service
+----------------------------------------------
+
+::
+
+    cd /etc/systemd/system
+    ln -s /lib/systemd/system/moonstone.service
+    cd /etc/systemd/system/multi-user.target.wants
+    ln -s /lib/systemd/system/moonstone.service
+
+
+Start the Service
+-----------------
+
+1. Terminate the existing instance of the moonstone ``witness_node``. If it is the foreground process, simply press ``ctrl-c``. If it is not the foreground process, use ``killall witness_node``, which will send the appropriate signal to terminate the instance gracefully. Make sure you are not running other blockchains that also use a daemon called ``witness_node`` if you use ``killall``.
+
+2. Start the moonstone ``witness_node`` as a service::
+
+    sudo service moonstone start
