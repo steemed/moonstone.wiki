@@ -34,9 +34,9 @@ Make Appropriate Links to Activate the Service
 ::
 
     cd /etc/systemd/system
-    ln -s /lib/systemd/system/moonstone.service
+    sudo ln -s /lib/systemd/system/moonstone.service
     cd /etc/systemd/system/multi-user.target.wants
-    ln -s /lib/systemd/system/moonstone.service
+    sudo ln -s /lib/systemd/system/moonstone.service
 
 
 Start the Service
