@@ -1,0 +1,4 @@
+Welcome to the moonstone wiki!
+
+
+`How To Set Up Moonstone as a Systemd Service on Ubuntu 16.04 <https://github.com/steemed/moonstone/wiki/How-To-Set-Up-a-Moonstone-Service-on-Ubuntu-16.04>`_
